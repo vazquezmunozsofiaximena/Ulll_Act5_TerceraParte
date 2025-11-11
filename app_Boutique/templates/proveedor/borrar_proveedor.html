@@ -1,0 +1,11 @@
+{% extends 'base.html' %}
+{% block title %}Borrar Proveedor{% endblock %}
+{% block content %}
+<div class="card p-4 text-center">
+  <h4>¿Deseas eliminar al proveedor <strong>{{ proveedor.nombre }}</strong>?</h4>
+  <form method="post">{% csrf_token %}
+    <button class="btn btn-danger">Sí, eliminar</button>
+    <a href="{% url 'ver_proveedores' %}" class="btn btn-secondary">Cancelar</a>
+  </form>
+</div>
+{% endblock %}

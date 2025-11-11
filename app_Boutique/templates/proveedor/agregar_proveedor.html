@@ -1,0 +1,27 @@
+{% extends 'base.html' %}
+{% block title %}Agregar Proveedor{% endblock %}
+{% block content %}
+<div class="card p-4 card-soft">
+  <h4>Agregar Proveedor</h4>
+  <form method="post">
+    {% csrf_token %}
+    <div class="mb-3"><label>Nombre</label><input class="form-control" name="nombre" required></div>
+    <div class="mb-3"><label>Email</label><input class="form-control" type="email" name="email"></div>
+    <div class="mb-3"><label>Teléfono</label><input class="form-control" name="telefono"></div>
+    <div class="mb-3"><label>Dirección</label><input class="form-control" name="direccion"></div>
+    <div class="mb-3"><label>Ciudad</label><input class="form-control" name="ciudad"></div>
+    <div class="mb-3"><label>País</label><input class="form-control" name="pais"></div>
+    <div class="mb-3">
+      <label>Producto</label>
+      <select class="form-select" name="id_producto2" required>
+        <option value="">Seleccione un producto...</option>
+        {% for p in productos %}
+        <option value="{{ p.id }}">{{ p.nombre }}</option>
+        {% endfor %}
+      </select>
+    </div>
+    <button class="btn btn-primary">Guardar</button>
+    <a href="{% url 'ver_proveedores' %}" class="btn btn-secondary">Cancelar</a>
+  </form>
+</div>
+{% endblock %}
